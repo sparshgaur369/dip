@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIP Complete Guide — Concepts + Numericals</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1eb;
+  --paper:#fffef9;
+  --dark:#181008;
+  --ink:#2a1e0e;
+  --muted:#7a6a50;
+  --border:#ddd3bb;
+  --a1:#b83008; /* red */
+  --a2:#1a6e3a; /* green */
+  --a3:#1b4a8a; /* blue */
+  --a4:#6e1a80; /* purple */
+  --a5:#a06800; /* gold */
+  --a6:#0a6870; /* teal */
+  --hl:#fff5c0;
+  --rl:#fff0eb;
+  --gl:#edfaf2;
+  --bl:#eaf2ff;
+  --pl:#f8f0ff;
+  --tl:#e6fafa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px}
+
+/* ── HEADER ── */
+header{background:var(--dark);color:#f4f1eb;padding:56px 40px 50px;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 20% 50%,rgba(184,48,8,.18) 0%,transparent 60%)}
+header::after{content:'DIP';position:absolute;right:-10px;top:-20px;font-family:'Space Mono',monospace;font-size:220px;font-weight:700;color:rgba(255,255,255,.03);line-height:1;pointer-events:none}
+.htop{font-family:'Space Mono',monospace;font-size:.7rem;color:#7a6040;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+header h1{font-size:2.6rem;font-weight:800;letter-spacing:-1.5px;line-height:1.1;position:relative}
+header h1 span{color:#f0b840}
+header p{margin-top:10px;color:#8a7050;font-size:.93rem;position:relative}
+.htags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.htag{font-size:.68rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:5px 12px;border-radius:3px;background:rgba(255,255,255,.07);color:#b09060;border:1px solid rgba(255,255,255,.09)}
+
+/* ── NAV ── */
+nav{background:var(--paper);border-bottom:2px solid var(--dark);position:sticky;top:0;z-index:100;overflow-x:auto;white-space:nowrap;display:flex}
+nav a{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:13px 14px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;transition:all .15s;display:inline-block;flex-shrink:0}
+nav a:hover{color:var(--dark);border-bottom-color:var(--a1)}
+
+/* ── MAIN ── */
+main{max-width:980px;margin:0 auto;padding:48px 24px 90px}
+
+/* ── SECTION ── */
+.sec{margin-bottom:60px}
+.sec-hd{display:flex;align-items:center;gap:12px;padding:16px 24px;border-radius:8px 8px 0 0;border:2px solid var(--dark);border-bottom:none}
+.sec-num{font-family:'Space Mono',monospace;font-size:.65rem;font-weight:700;padding:4px 9px;border-radius:3px;background:rgba(255,255,255,.2);color:#fff;flex-shrink:0}
+.sec-title{font-size:1.1rem;font-weight:800;color:#fff;letter-spacing:-.3px}
+.sec-body{border:2px solid var(--dark);border-top:none;border-radius:0 0 8px 8px;background:var(--paper);overflow:hidden}
+
+/* header colours */
+.c1 .sec-hd{background:var(--a3)}
+.c2 .sec-hd{background:var(--a2)}
+.c3 .sec-hd{background:var(--a1)}
+.c4 .sec-hd{background:var(--a4)}
+.c5 .sec-hd{background:var(--a5)}
+.c6 .sec-hd{background:var(--a6)}
+.c7 .sec-hd{background:#3a3a3a}
+
+/* ── CONCEPT BAND ── */
+.concept-band{background:var(--dark);padding:26px 28px;border-bottom:2px solid var(--border)}
+.cb-label{font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#7a8070;margin-bottom:12px}
+.cb-title{font-size:1.15rem;font-weight:800;color:#f0d080;margin-bottom:10px;font-family:'Outfit',sans-serif}
+.cb-text{color:#c0b090;font-size:.9rem;line-height:1.75}
+.cb-text strong{color:#f0d080}
+
+/* ── CONCEPT BODY ── */
+.concept-body{padding:28px;border-bottom:2px solid var(--border)}
+
+/* ── NUMERICALS BAND ── */
+.num-band{background:var(--dark);padding:12px 28px;border-top:2px solid var(--border);border-bottom:1px solid #2a2010}
+.num-band-label{font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#7a8060}
+
+/* ── NUMERICALS BODY ── */
+.num-body{padding:28px;display:flex;flex-direction:column;gap:28px}
+
+/* ── QUESTION CARD ── */
+.qcard{border:2px solid var(--border);border-radius:8px;overflow:hidden}
+.qhd{background:#f0ebe0;border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.qbadge{font-family:'Space Mono',monospace;font-size:.67rem;font-weight:700;padding:3px 9px;border-radius:3px;background:var(--dark);color:#f0d080}
+.qtitle{font-size:.83rem;font-weight:600;color:var(--muted)}
+.qbody{padding:20px}
+
+/* ── TYPOGRAPHY ── */
+h3{font-size:.97rem;font-weight:700;color:var(--dark);margin:20px 0 8px}
+h3:first-child{margin-top:0}
+h4{font-size:.88rem;font-weight:700;color:var(--a3);margin:14px 0 6px}
+p{color:#3a2c18;font-size:.9rem;margin-bottom:12px}
+p:last-child{margin-bottom:0}
+
+/* ── CALLOUT BOXES ── */
+.box{border-radius:6px;padding:14px 18px;margin:14px 0;font-size:.88rem;line-height:1.7}
+.box-def{background:var(--bl);border-left:4px solid var(--a3);color:#1a2a4a}
+.box-def strong{color:var(--a3)}
+.box-analogy{background:var(--hl);border-left:4px solid var(--a5);color:#3a2a00}
+.box-analogy strong{color:var(--a5)}
+.box-tip{background:var(--gl);border-left:4px solid var(--a2);color:#0a2a18}
+.box-tip strong{color:var(--a2)}
+.box-warn{background:var(--rl);border-left:4px solid var(--a1);color:#3a0a00}
+.box-warn strong{color:var(--a1)}
+.box-purple{background:var(--pl);border-left:4px solid var(--a4);color:#2a0a3a}
+.box-purple strong{color:var(--a4)}
+.box-teal{background:var(--tl);border-left:4px solid var(--a6);color:#0a2a2a}
+.box-teal strong{color:var(--a6)}
+
+/* ── FORMULA ── */
+.formula{background:var(--dark);color:#a0e8b0;font-family:'Space Mono',monospace;font-size:.8rem;padding:14px 20px;border-radius:6px;margin:12px 0;line-height:2;overflow-x:auto}
+.formula .cm{color:#606850}
+.formula .hl{color:#f0d080;font-weight:700}
+.formula .rd{color:#f08060}
+
+/* ── ANSWER ── */
+.ans{background:var(--hl);border:2px solid #d0a020;border-radius:6px;padding:14px 18px;margin:14px 0;font-size:.9rem;color:#2a1800}
+.ans strong{color:var(--a1);font-size:.97rem}
+
+/* ── STEPS ── */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:12px 0}
+ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+ol.steps li::before{content:counter(s);min-width:26px;height:26px;border-radius:50%;background:var(--dark);color:#f0d080;font-size:.7rem;font-weight:700;font-family:'Space Mono',monospace;display:grid;place-items:center;flex-shrink:0;margin-top:2px}
+ol.steps li > div{font-size:.9rem;color:#3a2c18;padding-top:2px}
+
+/* ── BULLET ── */
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{padding:5px 0 5px 22px;position:relative;font-size:.88rem;color:#3a2c18}
+ul.bl li::before{content:'▸';position:absolute;left:0;color:var(--a2);font-size:.78rem;top:7px}
+
+/* ── MATRIX ── */
+.mx-wrap{overflow-x:auto;margin:12px 0}
+table.mx{border-collapse:collapse;font-family:'Space Mono',monospace;font-size:.8rem}
+table.mx td{width:44px;height:44px;text-align:center;vertical-align:middle;border:1px solid var(--border);font-weight:700;color:var(--ink)}
+table.mx td.start{background:#c8e0ff;color:var(--a3)}
+table.mx td.end{background:#e8c0ff;color:var(--a4)}
+table.mx td.path{background:#c8f0d8;color:var(--a2)}
+table.mx td.hi{background:var(--hl);color:var(--a5)}
+table.mx td.nb{background:#ffe8cc;color:#804000}
+table.mx td.red{background:#ffd8d0;color:var(--a1)}
+
+/* ── MASK ── */
+table.mask{border-collapse:collapse;margin:8px 0;display:inline-block}
+table.mask td{width:54px;height:54px;text-align:center;vertical-align:middle;border:2px solid var(--border);font-family:'Space Mono',monospace;font-size:.9rem;font-weight:700}
+table.mask td.mc{background:var(--hl);color:var(--a5)}
+table.mask td.mn{color:var(--a1)}
+table.mask td.mp{color:var(--a2)}
+
+/* ── DATA TABLE ── */
+table.dt{width:100%;border-collapse:collapse;margin:12px 0;font-size:.83rem}
+table.dt th{background:var(--dark);color:#f4f1eb;padding:9px 12px;text-align:left;font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.4px}
+table.dt td{padding:8px 12px;border-bottom:1px solid var(--border);color:#3a2c18;vertical-align:top}
+table.dt tr:last-child td{border-bottom:none}
+table.dt tr:hover td{background:#f0ebe0}
+table.dt td.n{font-family:'Space Mono',monospace;text-align:right}
+table.dt td.hi{background:var(--hl);font-weight:700;color:#2a1800}
+table.dt td.gr{background:var(--gl);font-weight:700;color:#0a2a14}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+.gc{background:#f0ebe0;border:1px solid var(--border);border-radius:6px;padding:14px}
+.gc-label{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:6px}
+.gc-val{font-size:.87rem;color:var(--ink)}
+
+/* ── HISTOGRAM ── */
+.hist{display:flex;align-items:flex-end;gap:5px;height:110px;padding:0 2px;margin:14px 0}
+.hb-g{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.hb{background:var(--a3);border-radius:3px 3px 0 0;width:100%;min-height:3px}
+.hb.red{background:var(--a1)}
+.hb.green{background:var(--a2)}
+.hb-c{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--a1);font-weight:700}
+.hb-l{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted)}
+
+/* ── BADGE ── */
+.badge{display:inline-block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:3px;margin:2px}
+.bd{background:#e8e0ff;color:var(--a3);border:1px solid #b0a0e8}
+.bg{background:var(--gl);color:var(--a2);border:1px solid #90d0a0}
+.br{background:var(--rl);color:var(--a1);border:1px solid #f0a090}
+.by{background:var(--hl);color:var(--a5);border:1px solid #d0a020}
+.bp{background:var(--pl);color:var(--a4);border:1px solid #c090e0}
+
+/* ── DIVIDER ── */
+hr.div{border:none;border-top:1px dashed var(--border);margin:24px 0}
+
+/* ── CONCEPT PILL ROW ── */
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pill{font-size:.78rem;font-weight:600;padding:6px 14px;border-radius:999px;border:1.5px solid;display:inline-flex;align-items:center;gap:6px}
+.pill-b{background:var(--bl);border-color:#90b8e8;color:var(--a3)}
+.pill-g{background:var(--gl);border-color:#90d0a0;color:var(--a2)}
+.pill-r{background:var(--rl);border-color:#f0a090;color:var(--a1)}
+.pill-y{background:var(--hl);border-color:#d0a020;color:var(--a5)}
+.pill-p{background:var(--pl);border-color:#c090e0;color:var(--a4)}
+.pill-t{background:var(--tl);border-color:#80c8cc;color:var(--a6)}
+
+/* ── DIAGRAM-LIKE FLOW ── */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:14px 0}
+.flow-box{background:var(--dark);color:#f0d080;font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;padding:8px 14px;border-radius:5px;white-space:nowrap}
+.flow-arr{color:var(--muted);font-size:1.1rem;font-weight:700}
+
+footer{background:var(--dark);color:#5a4a30;text-align:center;padding:30px;font-family:'Space Mono',monospace;font-size:.75rem;letter-spacing:.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="htop">Digital Image Processing · Complete Study Guide</div>
+  <h1>Concepts <span>&amp; Numericals</span><br>All in One</h1>
+  <p>Unit I &amp; II · Each Topic: Full Concept Explanation → All Solved Questions</p>
+  <div class="htags">
+    <span class="htag">Image Acquisition</span><span class="htag">Sampling &amp; Quantization</span>
+    <span class="htag">Neighbourhood Connectivity</span><span class="htag">Histogram &amp; CDF</span>
+    <span class="htag">Histogram Equalization</span><span class="htag">Spatial Filters</span>
+    <span class="htag">Sharpening Filters</span><span class="htag">Frequency Domain</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#s1">1. Acquisition</a>
+  <a href="#s2">2. Connectivity</a>
+  <a href="#s3">3. Histogram &amp; CDF</a>
+  <a href="#s4">4. HE</a>
+  <a href="#s5">5. Transformations</a>
+  <a href="#s6">6. Smoothing</a>
+  <a href="#s7">7. Sharpening</a>
+  <a href="#s8">8. Frequency Domain</a>
+  <a href="#s9">9. Combined</a>
+</nav>
+
+<main>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- SEC 1: IMAGE ACQUISITION                                        -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div class="sec c1" id="s1">
+  <div class="sec-hd"><span class="sec-num">SEC 01</span><span class="sec-title">Image Acquisition, Sensing &amp; Digitization</span></div>
+  <div class="sec-body">
+
+    <!-- CONCEPT -->
+    <div class="concept-band">
+      <div class="cb-label">📚 Concept</div>
+      <div class="cb-title">How a Real-World Scene Becomes a Digital Image</div>
+      <div class="cb-text">An image sensor converts light (energy) into electrical signals, which are then converted into numbers. This two-stage process — <strong>Sampling</strong> and <strong>Quantization</strong> — is how the continuous real world becomes a discrete digital image.</div>
+    </div>
+
+    <div class="concept-body">
+      <h3>Step 1 — Image Sensing</h3>
+      <p>A sensor (like a camera CCD) measures the intensity of light hitting each point. Three types of sensor arrangements exist:</p>
+      <div class="g3">
+        <div class="gc"><div class="gc-label">Single Sensor</div><div class="gc-val">One point sensor. Image is built by moving sensor mechanically across the scene. Very slow but high precision.</div></div>
+        <div class="gc"><div class="gc-label">Sensor Strip (Line)</div><div class="gc-val">A row of sensors. One dimension captured at once. Used in flatbed scanners. Scan one line at a time.</div></div>
+        <div class="gc"><div class="gc-label">Sensor Array (2D)</div><div class="gc-val">Full grid of sensors. Entire image captured at once. Used in digital cameras (CCD/CMOS). Fastest method.</div></div>
+      </div>
+
+      <h3>Step 2 — Sampling (Spatial Discretization)</h3>
+      <div class="box box-def">
+        <strong>Sampling</strong> = deciding how many pixels to use in x and y directions.<br>
+        A continuous image f(x,y) is sampled at regular intervals Δx and Δy.<br>
+        Result: an M×N grid of pixels. Higher sampling = more pixels = better spatial resolution.
+      </div>
+      <div class="box box-analogy">
+        <strong>🧠 Analogy:</strong> Imagine dividing a photograph into a grid. Each grid square becomes one pixel. Finer grid = more squares = more detail captured. Coarse grid = fewer squares = pixelated, blocky image.
+      </div>
+      <p><strong>Nyquist Theorem:</strong> Sampling rate must be at least 2× the highest frequency in the image. If you sample too coarsely → <strong>aliasing</strong> (false patterns appear).</p>
+
+      <h3>Step 3 — Quantization (Intensity Discretization)</h3>
+      <div class="box box-def">
+        <strong>Quantization</strong> = deciding how many gray levels (intensity values) each pixel can have.<br>
+        A continuous intensity range [0, 1] is mapped to L discrete levels.<br>
+        With k bits per pixel → L = 2ᵏ levels. Standard: 8 bits → 256 levels (0 to 255).
+      </div>
+      <div class="box box-analogy">
+        <strong>🧠 Analogy:</strong> You're painting a sky that fades from white to dark blue. If you only have 4 shades of blue (2-bit), the gradient looks chunky and banded. With 256 shades (8-bit), the gradient is smooth and natural. More quantization levels = smoother intensity representation.
+      </div>
+
+      <h3>Key Formulas</h3>
+      <div class="formula"><span class="cm">-- Total pixels in an image --</span>
+Total pixels = M × N       (M rows, N columns)
+
+<span class="cm">-- Storage required --</span>
+Bits  = M × N × k          (k = bits per pixel)
+Bytes = Bits ÷ 8
+KB    = Bytes ÷ 1024
+
+<span class="cm">-- Image size from sampling interval --</span>
+N = Field size ÷ Δ         (Δ = sampling interval)
+e.g. 50mm field, Δ=0.25mm → N = 50÷0.25 = 200 pixels</div>
+
+      <div class="g2">
+        <div class="gc"><div class="gc-label">Effect of Low Sampling</div><div class="gc-val">⚠️ Aliasing — false edges, jagged curves (staircase effect). Cannot recover lost detail.</div></div>
+        <div class="gc"><div class="gc-label">Effect of Low Quantization</div><div class="gc-val">⚠️ False contouring — visible bands in smooth gradients (like elevation contours on a map).</div></div>
+      </div>
+    </div>
+
+    <!-- NUMERICALS -->
+    <div class="num-band"><span class="num-band-label">🔢 Numericals</span></div>
+    <div class="num-body">
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q9</span><span class="qtitle">512×512 image, 8-bit quantization — find (i) total pixels (ii) storage in KB</span></div>
+        <div class="qbody">
+          <ol class="steps">
+            <li><div><strong>Total pixels:</strong><div class="formula">Total = 512 × 512 = <span class="hl">262,144 pixels</span></div></div></li>
+            <li><div><strong>Total bits:</strong><div class="formula">Bits = 262,144 × 8 = 2,097,152 bits</div></div></li>
+            <li><div><strong>Convert to bytes then KB:</strong><div class="formula">Bytes = 2,097,152 ÷ 8 = 262,144 bytes
+KB    = 262,144 ÷ 1024 = <span class="hl">256 KB</span></div></div></li>
+          </ol>
+          <div class="ans"><strong>Answer:</strong> (i) 262,144 pixels &nbsp;|&nbsp; (ii) 256 KB</div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q14</span><span class="qtitle">Δx = Δy = 0.25 mm over a 5 cm × 5 cm field — find the digital image size</span></div>
+        <div class="qbody">
+          <div class="box box-def">The sampling interval Δ tells you how far apart each sample is in physical space. Dividing the total field size by Δ gives the number of samples (pixels) in each direction.</div>
+          <ol class="steps">
+            <li><div><strong>Convert field size to mm:</strong><div class="formula">5 cm = 50 mm</div></div></li>
+            <li><div><strong>Number of pixels per direction:</strong><div class="formula">N = 50 mm ÷ 0.25 mm/pixel = <span class="hl">200 pixels</span></div></div></li>
+            <li><div><strong>Full image size:</strong><div class="formula">Image = 200 × 200 = <span class="hl">40,000 total pixels</span></div></div></li>
+          </ol>
+          <div class="ans"><strong>Answer:</strong> The digital image is <strong>200 × 200 pixels</strong></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- SEC 2: NEIGHBOURHOOD CONNECTIVITY                               -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div class="sec c2" id="s2">
+  <div class="sec-hd"><span class="sec-num">SEC 02</span><span class="sec-title">Neighbourhood Connectivity &amp; Shortest Path</span></div>
+  <div class="sec-body">
+
+    <div class="concept-band">
+      <div class="cb-label">📚 Concept</div>
+      <div class="cb-title">How Pixels Are Related to Each Other</div>
+      <div class="cb-text">In an image, pixels don't exist in isolation — they relate to their neighbours. <strong>Connectivity</strong> defines which pixels are considered "adjacent" or "connected." This is fundamental for region growing, boundary detection, and finding paths between pixels.</div>
+    </div>
+
+    <div class="concept-body">
+      <h3>Types of Pixel Neighbours</h3>
+      <div class="g3">
+        <div class="gc">
+          <div class="gc-label">4-Neighbours N₄(p)</div>
+          <div class="gc-val">The pixels directly <strong>above, below, left, right</strong> of pixel p. They share an <em>edge</em> with p. Count = 4.</div>
+        </div>
+        <div class="gc">
+          <div class="gc-label">Diagonal Neighbours N_D(p)</div>
+          <div class="gc-val">The 4 pixels at the <strong>corners</strong> of p. They share only a corner point, not an edge. Count = 4.</div>
+        </div>
+        <div class="gc">
+          <div class="gc-label">8-Neighbours N₈(p)</div>
+          <div class="gc-val">ALL 8 surrounding pixels — 4-neighbours + 4 diagonal neighbours. Count = 8.</div>
+        </div>
+      </div>
+
+      <div class="box box-analogy">
+        <strong>🧠 Analogy:</strong> Think of a chessboard. A <strong>rook</strong> moves in 4 directions (4-connectivity). A <strong>king</strong> can move in all 8 directions (8-connectivity). The queen/king model gives more paths, so paths are always ≤ the 4-connectivity paths in length.
+      </div>
+
+      <h3>Types of Connectivity</h3>
+      <p>Connectivity also requires that the pixels share a common intensity value set V (e.g., V = {0,1,2,3}).</p>
+      <div class="g3">
+        <div class="gc" style="border-color:#90b8e8">
+          <div class="gc-label" style="color:var(--a3)">4-Connectivity</div>
+          <div class="gc-val">Two pixels p and q are 4-connected if q is in N₄(p) AND both values are in V. Only horizontal/vertical moves allowed.</div>
+        </div>
+        <div class="gc" style="border-color:#90d0a0">
+          <div class="gc-label" style="color:var(--a2)">8-Connectivity</div>
+          <div class="gc-val">Two pixels are 8-connected if q is in N₈(p) AND both values in V. Diagonal moves allowed. Shorter paths, but can cause ambiguity.</div>
+        </div>
+        <div class="gc" style="border-color:#c090e0">
+          <div class="gc-label" style="color:var(--a4)">m-Connectivity (Mixed)</div>
+          <div class="gc-val">p and q are m-connected if: (a) q ∈ N₄(p), OR (b) q ∈ N_D(p) AND N₄(p) ∩ N₄(q) ∩ V = ∅. Resolves 8-connectivity ambiguity.</div>
+        </div>
+      </div>
+
+      <h3>What is a "Path" and "Path Length"?</h3>
+      <div class="box box-def">
+        A <strong>path</strong> from pixel p to pixel q is a sequence of pixels p = p₀, p₁, p₂, … pₙ = q where each consecutive pair is connected.<br>
+        The <strong>path length</strong> = number of steps (transitions), which equals n (the number of edges, not the number of nodes).
+      </div>
+
+      <h3>Why Does Connectivity Type Matter?</h3>
+      <ul class="bl">
+        <li><strong>8-connectivity</strong> allows diagonal moves → shorter paths, but can cause ambiguity (two regions touching only at corners may incorrectly appear connected)</li>
+        <li><strong>4-connectivity</strong> is stricter → longer paths, no diagonal ambiguity</li>
+        <li><strong>m-connectivity</strong> resolves this: diagonal move only allowed if no 4-connected path already exists through that corner</li>
+      </ul>
+
+      <div class="box box-tip">
+        <strong>Exam Tip:</strong> When asked for shortest path — in 8-connectivity, diagonal steps are valid and cost 1 step just like horizontal/vertical. Minimum path from (1,1) to (n,n) in 8-connectivity = n−1 diagonal steps. In 4-connectivity = (n−1) + (n−1) = 2(n−1) steps.
+      </div>
+    </div>
+
+    <div class="num-band"><span class="num-band-label">🔢 Numericals</span></div>
+    <div class="num-body">
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q6</span><span class="qtitle">5×5 image — 8-connectivity shortest path (1,1) to (5,5), V = {0–7}</span></div>
+        <div class="qbody">
+          <p>The image (V contains all values 0–7, so every pixel is valid):</p>
+          <div class="mx-wrap">
+            <table class="mx">
+              <tr><td class="start">0</td><td>1</td><td>2</td><td>1</td><td>0</td></tr>
+              <tr><td>1</td><td class="path">2</td><td>3</td><td>2</td><td>1</td></tr>
+              <tr><td>2</td><td>3</td><td class="path">4</td><td>3</td><td>2</td></tr>
+              <tr><td>1</td><td>2</td><td>3</td><td class="path">2</td><td>1</td></tr>
+              <tr><td>0</td><td>1</td><td>2</td><td>1</td><td class="end">7</td></tr>
+            </table>
+          </div>
+          <p style="font-size:.78rem;color:var(--muted)">🟦 Start &nbsp; 🟩 Path (diagonal moves) &nbsp; 🟪 End</p>
+          <div class="box box-tip"><strong>Key insight:</strong> Since V = {0,1,2,3,4,5,6,7} includes ALL values in this image, every pixel is valid. In 8-connectivity we can move diagonally — the direct diagonal from (1,1) to (5,5) is the shortest path.</div>
+          <ol class="steps">
+            <li><div>(1,1) value=0 → diagonal → <strong>(2,2) value=2</strong></div></li>
+            <li><div>(2,2) → diagonal → <strong>(3,3) value=4</strong></div></li>
+            <li><div>(3,3) → diagonal → <strong>(4,4) value=2</strong></div></li>
+            <li><div>(4,4) → diagonal → <strong>(5,5) value=7</strong></div></li>
+          </ol>
+          <div class="ans"><strong>8-Connectivity Path:</strong> (1,1) → (2,2) → (3,3) → (4,4) → (5,5)<br><strong>Path Length = 4 steps</strong></div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q12</span><span class="qtitle">Same image — 4-connectivity shortest path (1,1) to (5,5), compare lengths</span></div>
+        <div class="qbody">
+          <div class="box box-warn"><strong>Remember:</strong> In 4-connectivity, diagonal moves are <em>NOT allowed</em>. You can only go up, down, left, right. To cross from corner to corner you must take an L-shaped route.</div>
+          <div class="mx-wrap">
+            <table class="mx">
+              <tr><td class="start">0</td><td class="path">1</td><td class="path">2</td><td class="path">1</td><td class="path">0</td></tr>
+              <tr><td>1</td><td>2</td><td>3</td><td>2</td><td class="path">1</td></tr>
+              <tr><td>2</td><td>3</td><td>4</td><td>3</td><td class="path">2</td></tr>
+              <tr><td>1</td><td>2</td><td>3</td><td>2</td><td class="path">1</td></tr>
+              <tr><td>0</td><td>1</td><td>2</td><td>1</td><td class="end">7</td></tr>
+            </table>
+          </div>
+          <p>Shortest 4-connectivity path (move right along row 1, then down column 5):</p>
+          <div class="formula">(1,1)→(1,2)→(1,3)→(1,4)→(1,5)  [4 moves right]
+→(2,5)→(3,5)→(4,5)→(5,5)        [4 moves down]
+<span class="hl">Path Length = 8 steps</span></div>
+          <table class="dt">
+            <tr><th>Connectivity</th><th>Path</th><th>Length</th></tr>
+            <tr><td>8-connectivity</td><td>(1,1)→(2,2)→(3,3)→(4,4)→(5,5)</td><td class="n hi">4 steps</td></tr>
+            <tr><td>4-connectivity</td><td>(1,1)→(1,2)→…→(1,5)→…→(5,5)</td><td class="n">8 steps</td></tr>
+          </table>
+          <div class="ans"><strong>Comparison:</strong> 8-connectivity path = <strong>4 steps</strong> (diagonal shortcut). 4-connectivity path = <strong>8 steps</strong> (twice as long). The difference = 2(n−1) − (n−1) = n−1 = 4 steps saved by using 8-connectivity.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- SEC 3: HISTOGRAM & CDF                                          -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div class="sec c3" id="s3">
+  <div class="sec-hd"><span class="sec-num">SEC 03</span><span class="sec-title">Image Histogram &amp; Cumulative Distribution Function (CDF)</span></div>
+  <div class="sec-body">
+
+    <div class="concept-band">
+      <div class="cb-label">📚 Concept</div>
+      <div class="cb-title">Understanding the "Statistics" of an Image's Brightness</div>
+      <div class="cb-text">The histogram tells you <strong>how many pixels</strong> have each gray level. It's like a bar chart of pixel frequencies. The CDF tells you what <strong>fraction of pixels</strong> have values up to and including that level — it accumulates from left to right.</div>
+    </div>
+
+    <div class="concept-body">
+      <h3>What Is a Histogram?</h3>
+      <div class="box box-def">
+        The <strong>histogram</strong> h(rₖ) of an image counts how many pixels have each gray-level value rₖ.<br>
+        The <strong>normalized histogram</strong> (PDF) p(rₖ) = h(rₖ) / N, where N = total number of pixels.<br>
+        It represents the probability that a randomly picked pixel has intensity rₖ.
+      </div>
+      <div class="box box-analogy">
+        <strong>🧠 Analogy:</strong> Imagine asking every pixel in the image "what's your value?" and grouping the answers. If you have a dark image, most pixels answer "low numbers" — the histogram has tall bars on the left. A bright image has tall bars on the right. A well-exposed image has bars spread evenly across all levels.
+      </div>
+
+      <h3>Reading a Histogram</h3>
+      <div class="g2">
+        <div class="gc"><div class="gc-label">Dark Image</div><div class="gc-val">Histogram concentrated on the <strong>left side</strong> (low gray levels). Most pixels are dark.</div></div>
+        <div class="gc"><div class="gc-label">Bright Image</div><div class="gc-val">Histogram concentrated on the <strong>right side</strong> (high gray levels). Most pixels are bright.</div></div>
+        <div class="gc"><div class="gc-label">Low Contrast Image</div><div class="gc-val">Histogram is <strong>narrow and peaked</strong> in the middle. All pixels have similar values.</div></div>
+        <div class="gc"><div class="gc-label">High Contrast Image</div><div class="gc-val">Histogram is <strong>spread wide</strong>. Pixels use the full range from dark to bright.</div></div>
+      </div>
+
+      <h3>What Is the CDF?</h3>
+      <div class="box box-def">
+        The <strong>Cumulative Distribution Function (CDF)</strong> is the running total of the histogram (normalized).<br><br>
+        <strong>CDF(k) = p(0) + p(1) + p(2) + … + p(k) = Σ p(rᵢ) for i = 0 to k</strong><br><br>
+        CDF always starts near 0 and ends exactly at 1.0 (100% of pixels accounted for).
+      </div>
+      <div class="box box-analogy">
+        <strong>🧠 Analogy:</strong> CDF is like a "running total score." If 8% of pixels have value 0, and 12% have value 1, then CDF(1) = 8% + 12% = 20%. By the last level, you've counted all 100% of pixels, so CDF always = 1.0 at the end.
+      </div>
+
+      <h3>Going BACKWARDS: Histogram from CDF</h3>
+      <div class="box box-tip">
+        If you're given the CDF and need to find the histogram (like in Q18, Q34):<br><br>
+        <strong>p(k) = CDF(k) − CDF(k−1)</strong> &nbsp;&nbsp; (the "difference" between consecutive CDF values)<br>
+        <strong>Count nₖ = p(k) × N</strong> &nbsp;&nbsp; (multiply by total pixels to get actual count)
+      </div>
+
+      <div class="formula"><span class="cm">-- Key Formulas --</span>
+PDF (histogram):    p(rₖ) = nₖ / N
+CDF:                CDF(k) = Σ p(rᵢ)  for i=0 to k
+Histogram from CDF: p(k)  = CDF(k) − CDF(k−1)
+Count from PDF:     nₖ    = p(k) × N</div>
+    </div>
+
+    <div class="num-band"><span class="num-band-label">🔢 Numericals</span></div>
+    <div class="num-body">
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q18</span><span class="qtitle">CDF given for 5×5 image (3 bits = L=8) — construct original histogram</span></div>
+        <div class="qbody">
+          <p>Given: CDF = [0.08, 0.20, 0.36, 0.51, 0.56, 0.84, 0.92, 1.00] for levels 0 to 7</p>
+          <p>N = 5 × 5 = <strong>25 pixels</strong></p>
+          <div class="box box-tip"><strong>Method:</strong> p(k) = CDF(k) − CDF(k−1), then nₖ = p(k) × 25</div>
+          <table class="dt">
+            <tr><th>Level k</th><th>CDF(k)</th><th>p(k) = CDF(k) − CDF(k−1)</th><th>Count nₖ = p(k)×25</th></tr>
+            <tr><td class="n">0</td><td class="n">0.08</td><td class="n">0.08 − 0 = 0.08</td><td class="n hi">2</td></tr>
+            <tr><td class="n">1</td><td class="n">0.20</td><td class="n">0.20 − 0.08 = 0.12</td><td class="n hi">3</td></tr>
+            <tr><td class="n">2</td><td class="n">0.36</td><td class="n">0.36 − 0.20 = 0.16</td><td class="n hi">4</td></tr>
+            <tr><td class="n">3</td><td class="n">0.51</td><td class="n">0.51 − 0.36 = 0.15</td><td class="n hi">4 (≈3.75, round to 4)</td></tr>
+            <tr><td class="n">4</td><td class="n">0.56</td><td class="n">0.56 − 0.51 = 0.05</td><td class="n hi">1</td></tr>
+            <tr><td class="n">5</td><td class="n">0.84</td><td class="n">0.84 − 0.56 = 0.28</td><td class="n hi">7</td></tr>
+            <tr><td class="n">6</td><td class="n">0.92</td><td class="n">0.92 − 0.84 = 0.08</td><td class="n hi">2</td></tr>
+            <tr><td class="n">7</td><td class="n">1.00</td><td class="n">1.00 − 0.92 = 0.08</td><td class="n hi">2</td></tr>
+          </table>
+          <div class="hist">
+            <div class="hb-g"><div class="hb" style="height:29%"></div><div class="hb-c">2</div><div class="hb-l">L0</div></div>
+            <div class="hb-g"><div class="hb" style="height:43%"></div><div class="hb-c">3</div><div class="hb-l">L1</div></div>
+            <div class="hb-g"><div class="hb" style="height:57%"></div><div class="hb-c">4</div><div class="hb-l">L2</div></div>
+            <div class="hb-g"><div class="hb" style="height:57%"></div><div class="hb-c">4</div><div class="hb-l">L3</div></div>
+            <div class="hb-g"><div class="hb" style="height:14%"></div><div class="hb-c">1</div><div class="hb-l">L4</div></div>
+            <div class="hb-g"><div class="hb red" style="height:100%"></div><div class="hb-c">7</div><div class="hb-l">L5</div></div>
+            <div class="hb-g"><div class="hb" style="height:29%"></div><div class="hb-c">2</div><div class="hb-l">L6</div></div>
+            <div class="hb-g"><div class="hb" style="height:29%"></div><div class="hb-c">2</div><div class="hb-l">L7</div></div>
+          </div>
+          <div class="ans"><strong>Histogram:</strong> L0→2, L1→3, L2→4, L3→4, L4→1, L5→7, L6→2, L7→2 &nbsp;| Total = 25 ✓<br>Notice: Level 5 has the most pixels (7 out of 25 = 28%). The image is somewhat bright-biased.</div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q34</span><span class="qtitle">CDF for 4×4 image (8 levels shown) — construct histogram</span></div>
+        <div class="qbody">
+          <p>Given: CDF = [0.0625, 0.1875, 0.375, 0.5625, 0.75, 0.875, 0.9375, 1.0] for L=8</p>
+          <p>N = 4 × 4 = <strong>16 pixels</strong></p>
+          <table class="dt">
+            <tr><th>Level k</th><th>CDF(k)</th><th>p(k) = Difference</th><th>Count = p×16</th></tr>
+            <tr><td class="n">0</td><td class="n">0.0625</td><td class="n">0.0625</td><td class="n hi">1</td></tr>
+            <tr><td class="n">1</td><td class="n">0.1875</td><td class="n">0.125</td><td class="n hi">2</td></tr>
+            <tr><td class="n">2</td><td class="n">0.3750</td><td class="n">0.1875</td><td class="n hi">3</td></tr>
+            <tr><td class="n">3</td><td class="n">0.5625</td><td class="n">0.1875</td><td class="n hi">3</td></tr>
+            <tr><td class="n">4</td><td class="n">0.7500</td><td class="n">0.1875</td><td class="n hi">3</td></tr>
+            <tr><td class="n">5</td><td class="n">0.8750</td><td class="n">0.1250</td><td class="n hi">2</td></tr>
+            <tr><td class="n">6</td><td class="n">0.9375</td><td class="n">0.0625</td><td class="n hi">1</td></tr>
+            <tr><td class="n">7</td><td class="n">1.0000</td><td class="n">0.0625</td><td class="n hi">1</td></tr>
+          </table>
+          <div class="hist">
+            <div class="hb-g"><div class="hb" style="height:33%"></div><div class="hb-c">1</div><div class="hb-l">L0</div></div>
+            <div class="hb-g"><div class="hb" style="height:67%"></div><div class="hb-c">2</div><div class="hb-l">L1</div></div>
+            <div class="hb-g"><div class="hb green" style="height:100%"></div><div class="hb-c">3</div><div class="hb-l">L2</div></div>
+            <div class="hb-g"><div class="hb green" style="height:100%"></div><div class="hb-c">3</div><div class="hb-l">L3</div></div>
+            <div class="hb-g"><div class="hb green" style="height:100%"></div><div class="hb-c">3</div><div class="hb-l">L4</div></div>
+            <div class="hb-g"><div class="hb" style="height:67%"></div><div class="hb-c">2</div><div class="hb-l">L5</div></div>
+            <div class="hb-g"><div class="hb" style="height:33%"></div><div class="hb-c">1</div><div class="hb-l">L6</div></div>
+            <div class="hb-g"><div class="hb" style="height:33%"></div><div class="hb-c">1</div><div class="hb-l">L7</div></div>
+          </div>
+          <div class="ans"><strong>Histogram:</strong> 1,2,3,3,3,2,1,1 | Total=16 ✓ — Bell-shaped, symmetric, well-distributed image.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- SEC 4: HISTOGRAM EQUALIZATION                                   -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div class="sec c5" id="s4">
+  <div class="sec-hd"><span class="sec-num">SEC 04</span><span class="sec-title">Histogram Equalization</span></div>
+  <div class="sec-body">
+
+    <div class="concept-band">
+      <div class="cb-label">📚 Concept</div>
+      <div class="cb-title">Automatically Improving Image Contrast</div>
+      <div class="cb-text">Histogram Equalization (HE) is a technique to <strong>automatically improve the contrast</strong> of an image by redistributing its pixel intensities so they are spread more uniformly across the full range. It maps a narrow, clustered histogram into a flat, wide one.</div>
+    </div>
+
+    <div class="concept-body">
+      <h3>Why Is It Needed?</h3>
+      <div class="box box-analogy">
+        <strong>🧠 Analogy:</strong> Imagine a photo taken in a dim room — all pixels are dark (values 10–60 out of 255). The photo looks washed-out and you can barely see details. HE is like telling the camera: "stretch these values 10–60 across the full 0–255 range." Details that were hidden in the shadows become visible because tiny differences in dark pixels now map to larger differences in output.
+      </div>
+
+      <h3>How It Works — Step by Step</h3>
+      <div class="flow">
+        <div class="flow-box">Original Image</div><div class="flow-arr">→</div>
+        <div class="flow-box">Build Histogram</div><div class="flow-arr">→</div>
+        <div class="flow-box">Compute CDF</div><div class="flow-arr">→</div>
+        <div class="flow-box">Transformation sₖ</div><div class="flow-arr">→</div>
+        <div class="flow-box">Equalized Image</div>
+      </div>
+
+      <h3>The Equalization Formula</h3>
+      <div class="box box-def">
+        <strong>sₖ = round( (L − 1) × CDF(k) )</strong><br><br>
+        Where:<br>
+        • sₖ = new (output) gray level for input level k<br>
+        • L = number of gray levels (e.g., 8 for 3-bit, 256 for 8-bit)<br>
+        • CDF(k) = cumulative sum of normalized histogram up to level k<br><br>
+        This formula maps input levels to output levels such that the output histogram is approximately flat (uniform).
+      </div>
+
+      <h3>What Does "Flat Histogram" Mean?</h3>
+      <p>An ideally equalized image has the same number of pixels at every gray level. In practice, it's not perfectly flat (because we round to integers), but it's much more uniform than the original.</p>
+
+      <div class="box box-tip">
+        <strong>Exam Tip — 4-Step Process every time:</strong><br>
+        1. Count pixel frequencies → build histogram<br>
+        2. Divide by N → normalized PDF p(rₖ)<br>
+        3. Accumulate → CDF(k)<br>
+        4. sₖ = round((L−1) × CDF(k)) → apply mapping → equalized image
+      </div>
+
+      <div class="formula"><span class="cm">-- Histogram Equalization Complete Formula --</span>
+p(rₖ)  = nₖ / N                            <span class="cm">← PDF</span>
+CDF(k) = Σ p(rᵢ)  for i = 0 to k          <span class="cm">← cumulative sum</span>
+sₖ     = round( (L−1) × CDF(k) )          <span class="cm">← new gray level</span>
+<span class="cm">Replace every pixel with value k by value sₖ</span></div>
+    </div>
+
+    <div class="num-band"><span class="num-band-label">🔢 Numericals</span></div>
+    <div class="num-body">
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q26</span><span class="qtitle">Full histogram equalization — 4×4 image, L=8 levels. Show all steps.</span></div>
+        <div class="qbody">
+          <h3>Step 1 — Original 4×4 Image</h3>
+          <div class="mx-wrap">
+            <table class="mx">
+              <tr><td>3</td><td>5</td><td>2</td><td>7</td></tr>
+              <tr><td>4</td><td>1</td><td>6</td><td>0</td></tr>
+              <tr><td>5</td><td>3</td><td>2</td><td>4</td></tr>
+              <tr><td>2</td><td>6</td><td>1</td><td>5</td></tr>
+            </table>
+          </div>
+
+          <h3>Step 2 — Build Histogram (N=16)</h3>
+          <p>Count how many pixels have each value:</p>
+          <table class="dt">
+            <tr><th>Level rₖ</th><th>Pixels with this value</th><th>Count nₖ</th><th>p(rₖ) = nₖ/16</th></tr>
+            <tr><td class="n">0</td><td>one pixel (row2,col4)</td><td class="n">1</td><td class="n">0.0625</td></tr>
+            <tr><td class="n">1</td><td>(r2,c2),(r4,c3)</td><td class="n">2</td><td class="n">0.1250</td></tr>
+            <tr><td class="n">2</td><td>(r1,c3),(r3,c3),(r4,c1)</td><td class="n">3</td><td class="n">0.1875</td></tr>
+            <tr><td class="n">3</td><td>(r1,c1),(r3,c2)</td><td class="n">2</td><td class="n">0.1250</td></tr>
+            <tr><td class="n">4</td><td>(r2,c1),(r3,c4)</td><td class="n">2</td><td class="n">0.1250</td></tr>
+            <tr><td class="n">5</td><td>(r1,c2),(r3,c1),(r4,c4)</td><td class="n">3</td><td class="n">0.1875</td></tr>
+            <tr><td class="n">6</td><td>(r2,c3),(r4,c2)</td><td class="n">2</td><td class="n">0.1250</td></tr>
+            <tr><td class="n">7</td><td>(r1,c4)</td><td class="n">1</td><td class="n">0.0625</td></tr>
+          </table>
+
+          <h3>Step 3 — Compute CDF and New Level sₖ = round(7 × CDF)</h3>
+          <table class="dt">
+            <tr><th>k</th><th>p(rₖ)</th><th>CDF(k)</th><th>7 × CDF</th><th>sₖ = round</th></tr>
+            <tr><td class="n">0</td><td class="n">0.0625</td><td class="n">0.0625</td><td class="n">0.4375</td><td class="n hi">0</td></tr>
+            <tr><td class="n">1</td><td class="n">0.1250</td><td class="n">0.1875</td><td class="n">1.3125</td><td class="n hi">1</td></tr>
+            <tr><td class="n">2</td><td class="n">0.1875</td><td class="n">0.3750</td><td class="n">2.6250</td><td class="n hi">3</td></tr>
+            <tr><td class="n">3</td><td class="n">0.1250</td><td class="n">0.5000</td><td class="n">3.5000</td><td class="n hi">4 (round 3.5→4)</td></tr>
+            <tr><td class="n">4</td><td class="n">0.1250</td><td class="n">0.6250</td><td class="n">4.3750</td><td class="n hi">4</td></tr>
+            <tr><td class="n">5</td><td class="n">0.1875</td><td class="n">0.8125</td><td class="n">5.6875</td><td class="n hi">6</td></tr>
+            <tr><td class="n">6</td><td class="n">0.1250</td><td class="n">0.9375</td><td class="n">6.5625</td><td class="n hi">7</td></tr>
+            <tr><td class="n">7</td><td class="n">0.0625</td><td class="n">1.0000</td><td class="n">7.0000</td><td class="n hi">7</td></tr>
+          </table>
+
+          <h3>Step 4 — Apply Mapping: 0→0, 1→1, 2→3, 3→4, 4→4, 5→6, 6→7, 7→7</h3>
+          <div class="g2">
+            <div>
+              <p style="font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:8px">Original Image</p>
+              <div class="mx-wrap"><table class="mx">
+                <tr><td>3</td><td>5</td><td>2</td><td>7</td></tr>
+                <tr><td>4</td><td>1</td><td>6</td><td>0</td></tr>
+                <tr><td>5</td><td>3</td><td>2</td><td>4</td></tr>
+                <tr><td>2</td><td>6</td><td>1</td><td>5</td></tr>
+              </table></div>
+            </div>
+            <div>
+              <p style="font-size:.78rem;font-weight:700;color:var(--a2);text-transform:uppercase;margin-bottom:8px">Equalized Image</p>
+              <div class="mx-wrap"><table class="mx">
+                <tr><td class="path">4</td><td class="path">6</td><td class="path">3</td><td class="path">7</td></tr>
+                <tr><td class="path">4</td><td class="path">1</td><td class="path">7</td><td class="path">0</td></tr>
+                <tr><td class="path">6</td><td class="path">4</td><td class="path">3</td><td class="path">4</td></tr>
+                <tr><td class="path">3</td><td class="path">7</td><td class="path">1</td><td class="path">6</td></tr>
+              </table></div>
+            </div>
+          </div>
+          <div class="ans"><strong>Result:</strong> Values 2,3,4 which were bunched in the middle (10 of 16 pixels) are now spread to 3,4,4,6. Levels 5 and 6 which had 2 pixels each are mapped to 6 and 7 (spread further right). The image uses the full 0–7 range more evenly → better contrast.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- SEC 5: INTENSITY TRANSFORMATIONS                                -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div class="sec c4" id="s5">
+  <div class="sec-hd"><span class="sec-num">SEC 05</span><span class="sec-title">Intensity Transformations (Negative, Log, Power-Law / Gamma)</span></div>
+  <div class="sec-body">
+
+    <div class="concept-band">
+      <div class="cb-label">📚 Concept</div>
+      <div class="cb-title">Point Operations — Changing Each Pixel Based Only on Its Value</div>
+      <div class="cb-text">Intensity transformations change pixel values one at a time using a mathematical function s = T(r). They don't look at neighbours — each pixel is transformed independently. These functions shape the histogram and control brightness/contrast.</div>
+    </div>
+
+    <div class="concept-body">
+      <h3>1. Negative Transformation</h3>
+      <div class="box box-def">
+        <strong>s = (L − 1) − r</strong> &nbsp;&nbsp;(for 8-bit: s = 255 − r)<br><br>
+        Flips the brightness scale: dark becomes light, light becomes dark. Like a photographic negative.
+      </div>
+      <div class="box box-analogy"><strong>🧠 Analogy:</strong> Like inverting a black-and-white photo. White paper becomes black film, shadows become highlights. Useful for examining light details in dark regions of medical images (e.g., X-rays).</div>
+
+      <h3>2. Log Transformation</h3>
+      <div class="box box-def">
+        <strong>s = c · log(1 + r)</strong><br><br>
+        Maps narrow dark-pixel range to wider output range. Compresses bright values, expands dark values. Used to display Fourier spectra (very large dynamic range).
+      </div>
+      <div class="box box-analogy"><strong>🧠 Analogy:</strong> Like human hearing — we hear a much larger range of sounds (from whisper to jet engine) because our ears respond logarithmically. Log transformation brings out "quiet" (dark) details that would otherwise be invisible.</div>
+
+      <h3>3. Power-Law (Gamma) Transformation</h3>
+      <div class="box box-def">
+        <strong>s = c · rᵞ</strong> &nbsp;&nbsp; (normalized: s = 255 · (r/255)ᵞ)<br><br>
+        • γ &lt; 1: curve bends upward → <strong>image gets brighter</strong> (used for dark images)<br>
+        • γ &gt; 1: curve bends downward → <strong>image gets darker</strong> (used for overexposed images)<br>
+        • γ = 1: linear (no change)<br>
+        Used in camera/monitor calibration — called "gamma correction."
+      </div>
+      <div class="box box-analogy"><strong>🧠 Analogy:</strong> Like adjusting brightness on your phone. γ &lt; 1 = increase brightness slider (dark photos become viewable). γ &gt; 1 = decrease brightness. The power-law curve controls exactly which parts of the range get brightened/darkened most.</div>
+
+      <div class="formula"><span class="cm">-- Summary of Transformations --</span>
+Negative:   s = 255 − r
+Log:        s = c × log(1 + r)      <span class="cm">use c = 255/log(256) ≈ 46 to normalize</span>
+Power-law:  s = 255 × (r/255)^γ    <span class="cm">γ&lt;1 brightens, γ&gt;1 darkens</span></div>
+    </div>
+
+    <div class="num-band"><span class="num-band-label">🔢 Numericals</span></div>
+    <div class="num-body">
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q32</span><span class="qtitle">Negative transformation (L=256) on r = 50, 120, 200, 255</span></div>
+        <div class="qbody">
+          <div class="box box-def">Formula: <strong>s = 255 − r</strong></div>
+          <table class="dt">
+            <tr><th>Input r</th><th>s = 255 − r</th><th>Effect</th></tr>
+            <tr><td class="n">50</td><td class="n hi">205</td><td>Dark pixel → becomes very bright</td></tr>
+            <tr><td class="n">120</td><td class="n hi">135</td><td>Slightly dark mid-gray → slightly bright mid-gray</td></tr>
+            <tr><td class="n">200</td><td class="n hi">55</td><td>Bright pixel → becomes dark</td></tr>
+            <tr><td class="n">255</td><td class="n hi">0</td><td>White → Black (perfect inverse)</td></tr>
+          </table>
+          <div class="ans"><strong>Answers:</strong> 50→205 &nbsp;|&nbsp; 120→135 &nbsp;|&nbsp; 200→55 &nbsp;|&nbsp; 255→0</div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q33</span><span class="qtitle">Log transformation s = ln(1+r), c=1, compute for r = 0, 63, 127, 191, 255</span></div>
+        <div class="qbody">
+          <div class="box box-def">Formula: <strong>s = 1 × ln(1 + r)</strong> (using natural log)</div>
+          <table class="dt">
+            <tr><th>r</th><th>1 + r</th><th>s = ln(1+r)</th><th>What happens</th></tr>
+            <tr><td class="n">0</td><td class="n">1</td><td class="n hi">0.000</td><td>Black stays black (ln 1 = 0)</td></tr>
+            <tr><td class="n">63</td><td class="n">64</td><td class="n hi">4.158</td><td>Dark quarter → small output</td></tr>
+            <tr><td class="n">127</td><td class="n">128</td><td class="n hi">4.852</td><td>Mid gray → slightly more output</td></tr>
+            <tr><td class="n">191</td><td class="n">192</td><td class="n hi">5.257</td><td>Bright → compressed output</td></tr>
+            <tr><td class="n">255</td><td class="n">256</td><td class="n hi">5.545</td><td>White → max log output</td></tr>
+          </table>
+          <div class="box box-tip"><strong>Key observation:</strong> Input range = 255 (from 0 to 255), but output range = only 5.545 (from 0 to 5.545). All the bright values (127 to 255) get squeezed into only 5.545 − 4.852 = 0.69 output range. Log heavily compresses bright levels and expands dark levels.</div>
+          <div class="box box-warn"><strong>Practical note:</strong> To scale output back to 0–255, use c = 255/ln(256) ≈ 45.99. Then s(255) = 45.99 × 5.545 ≈ 255 ✓</div>
+          <div class="ans"><strong>Answers:</strong> r=0→0 | r=63→4.158 | r=127→4.852 | r=191→5.257 | r=255→5.545</div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q27</span><span class="qtitle">Power-law transformation s = r^0.5 (c=1) on Q26 image levels</span></div>
+        <div class="qbody">
+          <div class="box box-def">Formula: <strong>s = r^0.5 = √r</strong> (γ = 0.5 &lt; 1, so image gets brighter)</div>
+          <table class="dt">
+            <tr><th>r (input)</th><th>s = √r</th><th>s (rounded)</th></tr>
+            <tr><td class="n">0</td><td class="n">0.000</td><td class="n hi">0</td></tr>
+            <tr><td class="n">1</td><td class="n">1.000</td><td class="n hi">1</td></tr>
+            <tr><td class="n">2</td><td class="n">1.414</td><td class="n hi">1</td></tr>
+            <tr><td class="n">3</td><td class="n">1.732</td><td class="n hi">2</td></tr>
+            <tr><td class="n">4</td><td class="n">2.000</td><td class="n hi">2</td></tr>
+            <tr><td class="n">5</td><td class="n">2.236</td><td class="n hi">2</td></tr>
+            <tr><td class="n">6</td><td class="n">2.449</td><td class="n hi">2</td></tr>
+            <tr><td class="n">7</td><td class="n">2.646</td><td class="n hi">3</td></tr>
+          </table>
+          <div class="ans"><strong>Note:</strong> With c=1 the output range is 0–2.65 (much smaller than 0–7). In practice, normalize: s = 7 × √(r/7). The key concept is γ=0.5 brightens — dark pixels (1,2,3) all shift upward relative to the max.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- SEC 6: SMOOTHING SPATIAL FILTERS                                -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div class="sec c6" id="s6">
+  <div class="sec-hd"><span class="sec-num">SEC 06</span><span class="sec-title">Smoothing Spatial Filters — Mean &amp; Median</span></div>
+  <div class="sec-body">
+
+    <div class="concept-band">
+      <div class="cb-label">📚 Concept</div>
+      <div class="cb-title">Noise Removal by Blending Neighbouring Pixels</div>
+      <div class="cb-text">Smoothing filters reduce noise by replacing each pixel with a summary of its neighbourhood. The idea: <strong>true signal is consistent across neighbours, but noise is random</strong>. Averaging or taking the median removes the random spikes while preserving the underlying signal.</div>
+    </div>
+
+    <div class="concept-body">
+      <h3>What Is Spatial Filtering?</h3>
+      <div class="box box-def">
+        Spatial filtering moves a small <strong>kernel (mask/window)</strong> — typically 3×3 — across every pixel of the image. For each position, it computes a new value based on the kernel and the pixel's neighbourhood. The result replaces the original pixel value.
+      </div>
+      <div class="box box-analogy">
+        <strong>🧠 Analogy:</strong> Think of looking through a frosted glass the size of a 3×3 block. You see a blurry average of the area — fine details and sharp edges become smooth. That's what a mean filter does. If the glass only shows you the "most common brightness" instead of the average, that's a median filter.
+      </div>
+
+      <h3>Mean (Averaging) Filter</h3>
+      <div class="box box-def">
+        Replaces the centre pixel with the <strong>arithmetic average</strong> of all pixels in the neighbourhood.<br><br>
+        For a 3×3 filter: new value = (sum of 9 pixels) / 9<br><br>
+        <strong>Effect:</strong> Smooths out noise but also blurs edges. Good for Gaussian noise.
+      </div>
+
+      <h3>Median Filter</h3>
+      <div class="box box-def">
+        Replaces the centre pixel with the <strong>middle value</strong> when all neighbourhood pixels are sorted.<br><br>
+        For a 3×3 filter: sort 9 values, pick the 5th (middle) one.<br><br>
+        <strong>Effect:</strong> Removes salt-and-pepper noise while <em>preserving edges</em> much better than mean filter.
+      </div>
+      <div class="box box-analogy">
+        <strong>🧠 Why median is better for salt-and-pepper noise:</strong> If one pixel is a "spike" (0 or 255 noise), sorting pushes it to the start or end of the sorted list. The median (middle value) completely ignores the spike. The mean, however, gets pulled toward the spike.
+      </div>
+
+      <h3>Mean vs Median — When to Use Which?</h3>
+      <table class="dt">
+        <tr><th>Property</th><th>Mean Filter</th><th>Median Filter</th></tr>
+        <tr><td>Noise type</td><td>Gaussian (bell-curve) noise</td><td>Salt-and-pepper (impulse) noise</td></tr>
+        <tr><td>Edge preservation</td><td>Blurs edges (bad)</td><td>Preserves edges (good)</td></tr>
+        <tr><td>Outlier sensitivity</td><td>Very sensitive to outliers</td><td>Robust to outliers</td></tr>
+        <tr><td>Computation</td><td>Simple sum and divide</td><td>Requires sorting</td></tr>
+      </table>
+
+      <div class="formula"><span class="cm">-- Mean Filter --</span>
+output(x,y) = (1/9) × Σ f(x+i, y+j)  for i,j ∈ {-1,0,1}
+
+<span class="cm">-- Median Filter --</span>
+output(x,y) = median{ f(x+i, y+j) }   for i,j ∈ {-1,0,1}
+             = middle value when 9 neighbours sorted in order</div>
+    </div>
+
+    <div class="num-band"><span class="num-band-label">🔢 Numericals</span></div>
+    <div class="num-body">
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q20</span><span class="qtitle">Apply 3×3 mean (averaging) filter on centre pixel of 5×5 patch</span></div>
+        <div class="qbody">
+          <h3>The 5×5 Patch (with centre 3×3 highlighted)</h3>
+          <div class="mx-wrap"><table class="mx">
+            <tr><td>100</td><td>110</td><td>120</td><td>130</td><td>140</td></tr>
+            <tr><td>105</td><td class="nb">115</td><td class="nb">125</td><td class="nb">135</td><td>145</td></tr>
+            <tr><td>110</td><td class="nb">120</td><td class="hi">130</td><td class="nb">140</td><td>150</td></tr>
+            <tr><td>115</td><td class="nb">125</td><td class="nb">135</td><td class="nb">145</td><td>155</td></tr>
+            <tr><td>120</td><td>130</td><td>140</td><td>150</td><td>160</td></tr>
+          </table></div>
+          <p style="font-size:.78rem;color:var(--muted)">🟡 Centre (row 3, col 3) = 130 &nbsp;|&nbsp; 🟠 3×3 neighbourhood used in filter</p>
+
+          <ol class="steps">
+            <li><div>Extract the 3×3 neighbourhood around centre:
+              <div class="mx-wrap"><table class="mx">
+                <tr><td>115</td><td>125</td><td>135</td></tr>
+                <tr><td>120</td><td class="hi">130</td><td>140</td></tr>
+                <tr><td>125</td><td>135</td><td>145</td></tr>
+              </table></div>
+            </div></li>
+            <li><div>Sum all 9 values:
+              <div class="formula">115+125+135+120+130+140+125+135+145 = 1170</div>
+            </div></li>
+            <li><div>Divide by 9:
+              <div class="formula">Mean = 1170 ÷ 9 = <span class="hl">130</span></div>
+            </div></li>
+          </ol>
+          <div class="ans"><strong>Mean filtered output = 130</strong> (same as original because this patch has a perfectly uniform linear gradient — all averages equal the centre value in a linear ramp).</div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q21</span><span class="qtitle">Apply 3×3 median filter on same patch centre — compare with mean</span></div>
+        <div class="qbody">
+          <p>Same 9 neighbourhood values: 115, 125, 135, 120, 130, 140, 125, 135, 145</p>
+          <ol class="steps">
+            <li><div>Sort all 9 values ascending:
+              <div class="formula">115, 120, 125, 125, <span class="hl">130</span>, 135, 135, 140, 145
+                                   1    2    3    4    <span class="hl">5</span>    6    7    8    9</div>
+            </div></li>
+            <li><div>Pick the 5th value (middle of 9): <strong>130</strong></div></li>
+          </ol>
+          <div class="ans"><strong>Median = 130</strong> (same as mean here). Both = 130 because the patch is smooth with no outliers. The real difference appears in Q29 where there IS noise.</div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q29</span><span class="qtitle">Noisy 3×3 patch — apply mean &amp; median, compare results</span></div>
+        <div class="qbody">
+          <p>The noisy 3×3 patch (contains salt values=255 and pepper values=0):</p>
+          <div class="mx-wrap"><table class="mx">
+            <tr><td class="red">0</td><td class="hi">255</td><td class="red">0</td></tr>
+            <tr><td>100</td><td class="hi">150</td><td>200</td></tr>
+            <tr><td class="hi">255</td><td>50</td><td class="red">0</td></tr>
+          </table></div>
+          <p style="font-size:.78rem;color:var(--muted)">🔴 Pepper (0) &nbsp;|&nbsp; 🟡 Salt (255) — the extreme noise values</p>
+
+          <hr class="div">
+          <h3>Mean Filter</h3>
+          <ol class="steps">
+            <li><div>Collect all 9 values: 0, 255, 0, 100, 150, 200, 255, 50, 0</div></li>
+            <li><div>Sum = 0+255+0+100+150+200+255+50+0 = <strong>1010</strong></div></li>
+            <li><div>Mean = 1010 ÷ 9 = <strong>112.2 ≈ 112</strong></div></li>
+          </ol>
+          <div class="box box-warn"><strong>Problem:</strong> The 3 pepper values (0) and 2 salt values (255) pulled the mean to 112, far from the "true" centre value of 150. The noise has contaminated the result.</div>
+
+          <hr class="div">
+          <h3>Median Filter</h3>
+          <ol class="steps">
+            <li><div>Sort all 9 values:
+              <div class="formula">0, 0, 0, 50, <span class="hl">100</span>, 150, 200, 255, 255
+               1  2  3   4   <span class="hl">5</span>    6    7    8     9</div>
+            </div></li>
+            <li><div>Median = 5th value = <strong>100</strong></div></li>
+          </ol>
+          <div class="box box-tip"><strong>Why median is better:</strong> The three 0s get pushed to positions 1–3, and the two 255s get pushed to positions 8–9. They don't affect the median at all! The middle value (100) is close to the true signal (100–150 range), completely unaffected by the extreme noise values.</div>
+
+          <table class="dt">
+            <tr><th>Filter</th><th>Output</th><th>Quality</th></tr>
+            <tr><td>Mean</td><td class="n">112</td><td>⚠️ Pulled away from true value by noise spikes</td></tr>
+            <tr><td>Median</td><td class="n gr">100</td><td>✅ Extreme outliers (0, 255) completely ignored</td></tr>
+          </table>
+          <div class="ans"><strong>Conclusion:</strong> For salt-and-pepper noise, <strong>median filter wins</strong>. It removes extreme outlier values by pushing them to the ends of the sorted list where they can't affect the middle (median).</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- SEC 7: SHARPENING FILTERS                                       -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div class="sec c3" id="s7">
+  <div class="sec-hd"><span class="sec-num">SEC 07</span><span class="sec-title">Sharpening Spatial Filters — Laplacian, Sobel, Prewitt</span></div>
+  <div class="sec-body">
+
+    <div class="concept-band">
+      <div class="cb-label">📚 Concept</div>
+      <div class="cb-title">Edge Detection by Computing Derivatives</div>
+      <div class="cb-text">While smoothing filters blur, sharpening filters do the opposite — they <strong>enhance edges and fine details</strong>. They work by computing derivatives (rate of change) of the image. Edges are places where intensity changes rapidly, so derivatives are large at edges and near-zero in smooth regions.</div>
+    </div>
+
+    <div class="concept-body">
+      <h3>First Derivative vs Second Derivative</h3>
+      <div class="g2">
+        <div class="gc">
+          <div class="gc-label">1st Derivative (Sobel, Prewitt)</div>
+          <div class="gc-val">Measures <strong>how fast</strong> intensity changes. High magnitude = edge. Gives a "gradient" with direction. Used to find edge location and orientation.</div>
+        </div>
+        <div class="gc">
+          <div class="gc-label">2nd Derivative (Laplacian)</div>
+          <div class="gc-val">Measures <strong>how fast the slope changes</strong>. Responds to edges AND to regions of rapid intensity variation. Zero-crossings mark exact edge locations.</div>
+        </div>
+      </div>
+
+      <h3>The Laplacian Mask</h3>
+      <div class="box box-def">
+        The Laplacian is a 2nd-order derivative filter. For a pixel at position (x,y):<br><br>
+        <strong>∇²f = f(x+1,y) + f(x−1,y) + f(x,y+1) + f(x,y−1) − 4·f(x,y)</strong><br><br>
+        The 3×3 mask form: centre = +4, four 4-connected neighbours = −1, corners = 0.<br>
+        For sharpening: <strong>enhanced image = original + k × Laplacian</strong> (k=1 usually)
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin:14px 0;align-items:flex-start">
+        <div>
+          <p style="font-size:.78rem;color:var(--muted);margin-bottom:8px;font-weight:700">Laplacian Mask</p>
+          <table class="mask"><tr><td>0</td><td class="mn">−1</td><td>0</td></tr><tr><td class="mn">−1</td><td class="mc">+4</td><td class="mn">−1</td></tr><tr><td>0</td><td class="mn">−1</td><td>0</td></tr></table>
+        </div>
+        <div>
+          <p style="font-size:.78rem;color:var(--muted);margin-bottom:8px;font-weight:700">Sobel Horizontal (Gₓ)</p>
+          <table class="mask"><tr><td class="mn">−1</td><td>0</td><td class="mp">+1</td></tr><tr><td class="mn">−2</td><td class="mc">0</td><td class="mp">+2</td></tr><tr><td class="mn">−1</td><td>0</td><td class="mp">+1</td></tr></table>
+        </div>
+        <div>
+          <p style="font-size:.78rem;color:var(--muted);margin-bottom:8px;font-weight:700">Prewitt Horizontal (Gₓ)</p>
+          <table class="mask"><tr><td class="mn">−1</td><td>0</td><td class="mp">+1</td></tr><tr><td class="mn">−1</td><td class="mc">0</td><td class="mp">+1</td></tr><tr><td class="mn">−1</td><td>0</td><td class="mp">+1</td></tr></table>
+        </div>
+      </div>
+
+      <h3>Sobel vs Prewitt</h3>
+      <table class="dt">
+        <tr><th>Feature</th><th>Sobel</th><th>Prewitt</th></tr>
+        <tr><td>Centre row weight</td><td>±2 (double)</td><td>±1 (equal)</td></tr>
+        <tr><td>Sensitivity</td><td>Higher (stronger edge response)</td><td>Lower (simpler)</td></tr>
+        <tr><td>Noise resistance</td><td>Better (weighted avg)</td><td>Slightly worse</td></tr>
+        <tr><td>Use</td><td>Standard choice for edge detection</td><td>Simpler alternative</td></tr>
+      </table>
+
+      <div class="box box-tip">
+        <strong>How to apply a mask manually:</strong><br>
+        Element-wise multiply each mask weight by the corresponding neighbourhood pixel, then sum all 9 products. This is called <em>convolution</em>.<br><br>
+        Sobel formula:<br>
+        Gₓ = −1·(top-left) + 0·(top-mid) + 1·(top-right) + −2·(mid-left) + 0·(mid) + 2·(mid-right) + −1·(bot-left) + 0·(bot-mid) + 1·(bot-right)
+      </div>
+    </div>
+
+    <div class="num-band"><span class="num-band-label">🔢 Numericals</span></div>
+    <div class="num-body">
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q19b</span><span class="qtitle">Apply Laplacian mask on pixel (4,4) of 8×8 image</span></div>
+        <div class="qbody">
+          <p>From the 8×8 image (row 4, col 4), the pixel and its 4 neighbours are:</p>
+          <table class="dt">
+            <tr><th>Position</th><th>Value (from image in Q19)</th></tr>
+            <tr><td>Centre (4,4)</td><td class="n hi">0</td></tr>
+            <tr><td>Up (3,4)</td><td class="n">200</td></tr>
+            <tr><td>Down (5,4)</td><td class="n">50</td></tr>
+            <tr><td>Left (4,3)</td><td class="n">200</td></tr>
+            <tr><td>Right (4,5)</td><td class="n">50</td></tr>
+          </table>
+          <ol class="steps">
+            <li><div>Apply Laplacian formula = 4×centre − top − bottom − left − right:
+              <div class="formula">L = 4×0 − 200 − 50 − 200 − 50
+L = 0 − 500 = <span class="hl">−500</span></div>
+            </div></li>
+            <li><div>Clip to [0, 255] if displaying: −500 clips to <strong>0</strong>. For sharpening (add back): enhanced = 0 + (−500) = clip to 0</div></li>
+          </ol>
+          <div class="ans"><strong>Laplacian output = −500</strong>. Very large negative value confirms this is an edge region (dramatic change from 200 to 0 across this pixel). The large magnitude = strong edge.</div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q22</span><span class="qtitle">Apply Laplacian on centre 3×3 of Q20 patch, add result (k=1)</span></div>
+        <div class="qbody">
+          <div class="mx-wrap"><table class="mx">
+            <tr><td>115</td><td>125</td><td>135</td></tr>
+            <tr><td>120</td><td class="hi">130</td><td>140</td></tr>
+            <tr><td>125</td><td>135</td><td>145</td></tr>
+          </table></div>
+          <ol class="steps">
+            <li><div>Apply Laplacian (4×centre − 4 direct neighbours):
+              <div class="formula">L = 4×130 − 125 − 135 − 120 − 140
+L = 520 − 520 = <span class="hl">0</span></div>
+            </div></li>
+            <li><div>Enhanced = original + 1×Laplacian:
+              <div class="formula">enhanced = 130 + 1×0 = <span class="hl">130</span></div>
+            </div></li>
+          </ol>
+          <div class="box box-tip"><strong>Why zero?</strong> This patch is a perfect linear gradient (increasing by 5 in every direction). A linear ramp has a constant slope, so the second derivative = 0. Laplacian only responds to <em>changes in slope</em>, not to the slope itself. If the patch had an abrupt step (edge), the Laplacian would give a nonzero response.</div>
+          <div class="ans"><strong>Result = 130</strong> — no change. Laplacian = 0 on smooth linear gradients.</div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q25</span><span class="qtitle">Apply horizontal Sobel mask — compute Gₓ at centre pixel</span></div>
+        <div class="qbody">
+          <div class="mx-wrap"><table class="mx">
+            <tr><td>50</td><td>60</td><td>70</td></tr>
+            <tr><td>55</td><td class="hi">65</td><td>75</td></tr>
+            <tr><td>60</td><td>70</td><td>80</td></tr>
+          </table></div>
+          <div class="box box-def">Sobel Horizontal detects <strong>vertical edges</strong> (changes in the x/column direction). Weights: left column = (−1,−2,−1), right column = (+1,+2,+1), middle = 0.</div>
+          <ol class="steps">
+            <li><div>Left column contributions (multiply by −1, −2, −1 top to bottom):
+              <div class="formula">−1×50 + −2×55 + −1×60 = −50 − 110 − 60 = −220</div>
+            </div></li>
+            <li><div>Middle column contributions (all × 0) = <strong>0</strong></div></li>
+            <li><div>Right column contributions (multiply by +1, +2, +1):
+              <div class="formula">+1×70 + +2×75 + +1×80 = 70 + 150 + 80 = +300</div>
+            </div></li>
+            <li><div>Total:
+              <div class="formula">Gₓ = −220 + 0 + 300 = <span class="hl">+80</span></div>
+            </div></li>
+          </ol>
+          <div class="ans"><strong>Sobel Gₓ = +80</strong>. Positive sign means intensity increases left→right. Magnitude 80 indicates a moderate horizontal gradient (edge in x-direction).</div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q36</span><span class="qtitle">Apply Prewitt horizontal mask on same Q25 patch</span></div>
+        <div class="qbody">
+          <div class="box box-def">Prewitt horizontal: all three rows weighted equally (±1 each), unlike Sobel which uses ±2 for the middle row.</div>
+          <ol class="steps">
+            <li><div>Left column (all × −1):
+              <div class="formula">−1×50 + −1×55 + −1×60 = −165</div>
+            </div></li>
+            <li><div>Right column (all × +1):
+              <div class="formula">+1×70 + +1×75 + +1×80 = +225</div>
+            </div></li>
+            <li><div>Total:
+              <div class="formula">Gₓ = −165 + 225 = <span class="hl">+60</span></div>
+            </div></li>
+          </ol>
+          <table class="dt">
+            <tr><th>Filter</th><th>Gₓ</th><th>Difference explained</th></tr>
+            <tr><td>Sobel</td><td class="n hi">80</td><td>Centre row (55, 75) weighted ×2 → adds 2×(75−55)=40 extra contribution</td></tr>
+            <tr><td>Prewitt</td><td class="n">60</td><td>Centre row weighted ×1 → adds only 1×(75−55)=20</td></tr>
+          </table>
+          <div class="ans"><strong>Prewitt Gₓ = 60</strong>. Sobel gives stronger response (80) because it double-weights the centre row, making it more sensitive to edges but also slightly more responsive to noise.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- SEC 8: FREQUENCY DOMAIN FILTERS                                 -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div class="sec c4" id="s8">
+  <div class="sec-hd"><span class="sec-num">SEC 08</span><span class="sec-title">Frequency Domain Filters</span></div>
+  <div class="sec-body">
+
+    <div class="concept-band">
+      <div class="cb-label">📚 Concept</div>
+      <div class="cb-title">Filtering in the "Frequency World" Instead of the Pixel World</div>
+      <div class="cb-text">Instead of directly modifying pixels (spatial domain), we can transform the image into a different representation — the <strong>frequency domain</strong> — where we can see and modify the slow-changing components (low frequencies) and fast-changing components (high frequencies) separately, then transform back.</div>
+    </div>
+
+    <div class="concept-body">
+      <h3>What Are "Frequencies" in an Image?</h3>
+      <div class="box box-analogy">
+        <strong>🧠 Analogy — Music vs Images:</strong> In music, low frequencies are bass sounds (slow, deep vibrations). High frequencies are treble sounds (fast, sharp). In an image, <strong>low frequencies = slowly changing regions</strong> (smooth backgrounds, gradual shading), and <strong>high frequencies = rapidly changing regions</strong> (edges, fine texture, noise). Just like an audio equalizer lets you boost/cut bass vs treble, a frequency-domain filter lets you boost/cut image "bass vs treble."
+      </div>
+
+      <h3>How Frequency Domain Filtering Works</h3>
+      <div class="flow">
+        <div class="flow-box">f(x,y)</div><div class="flow-arr">→ DFT →</div>
+        <div class="flow-box">F(u,v)</div><div class="flow-arr">× H(u,v) →</div>
+        <div class="flow-box">G(u,v)</div><div class="flow-arr">→ IDFT →</div>
+        <div class="flow-box">g(x,y)</div>
+      </div>
+      <div class="box box-def">
+        <strong>Step 1:</strong> DFT — transforms the image into its frequency representation F(u,v)<br>
+        <strong>Step 2:</strong> Multiply — element-wise: G(u,v) = H(u,v) × F(u,v) (H = filter function)<br>
+        <strong>Step 3:</strong> IDFT — transforms the filtered result back to a pixel image g(x,y)<br><br>
+        This works because of the <strong>Convolution Theorem</strong>: spatial convolution ↔ frequency multiplication.
+      </div>
+
+      <h3>The Convolution Theorem (Why This Works)</h3>
+      <div class="box box-tip">
+        Applying a filter mask in the spatial domain (sliding the kernel) is mathematically equivalent to multiplying in the frequency domain. This is the Convolution Theorem:<br><br>
+        <strong>f(x,y) * h(x,y) ↔ F(u,v) · H(u,v)</strong><br><br>
+        Frequency filtering is often faster for large filter kernels (use FFT instead of large spatial convolution).
+      </div>
+
+      <h3>Low-Pass Filters (LPF) — Smoothing in Frequency Domain</h3>
+      <p>A LPF passes low frequencies (smooth regions) and blocks high frequencies (edges, noise) → blurs the image.</p>
+
+      <table class="dt">
+        <tr><th>Filter</th><th>Transfer Function H(u,v)</th><th>Shape / Property</th></tr>
+        <tr><td><strong>Ideal LPF</strong></td><td>H=1 if D≤D₀, else H=0</td><td>Sharp circular cutoff. Causes <strong>ringing</strong> (Gibbs effect) in spatial domain.</td></tr>
+        <tr><td><strong>Butterworth LPF</strong></td><td>H = 1 / [1 + (D/D₀)²ⁿ]</td><td>Smooth rolloff. Order n controls steepness. No ringing for n=1. <strong>Most practical.</strong></td></tr>
+        <tr><td><strong>Gaussian LPF</strong></td><td>H = e^(−D²/2σ²)</td><td>Bell-shaped. Smoothest rolloff. <strong>No ringing ever.</strong> FT of Gaussian = Gaussian.</td></tr>
+      </table>
+
+      <div class="box box-analogy">
+        <strong>🧠 Analogy for the three LPFs:</strong><br>
+        • <strong>Ideal</strong> = a doorman who says "no one taller than 6 feet" — hard cutoff, creates a sharp line that causes problems (ringing).<br>
+        • <strong>Butterworth</strong> = a soft velvet rope — gradually more selective. Low order = very soft. High order = approaches hard cutoff.<br>
+        • <strong>Gaussian</strong> = a smooth privacy glass — transparency fades gradually from centre. Perfect smoothness, no artifacts.
+      </div>
+
+      <h3>High-Pass Filters (HPF) — Edge Enhancement</h3>
+      <div class="box box-def">
+        <strong>H_HP(u,v) = 1 − H_LP(u,v)</strong><br><br>
+        A high-pass filter is simply 1 minus the low-pass filter. It passes high frequencies (edges) and blocks low frequencies (smooth regions). In the output image, flat regions become dark/gray, and edges become bright.
+      </div>
+
+      <div class="formula"><span class="cm">-- Distance from centre in frequency domain --</span>
+D(u,v) = √(u² + v²)    <span class="cm">(distance from origin)</span>
+
+<span class="cm">-- Ideal LPF --</span>
+H(u,v) = 1  if D(u,v) ≤ D₀
+H(u,v) = 0  otherwise
+
+<span class="cm">-- Butterworth LPF (order n) --</span>
+H(u,v) = 1 / [1 + (D(u,v)/D₀)^(2n)]
+
+<span class="cm">-- Gaussian LPF --</span>
+H(u,v) = e^(−D²(u,v) / 2σ²)
+
+<span class="cm">-- High-Pass from Low-Pass --</span>
+H_HP(u,v) = 1 − H_LP(u,v)</div>
+    </div>
+
+    <div class="num-band"><span class="num-band-label">🔢 Numericals / Conceptual Questions</span></div>
+    <div class="num-body">
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q23</span><span class="qtitle">Differentiate Ideal, Butterworth, Gaussian LPF. Effect of increasing Butterworth order n.</span></div>
+        <div class="qbody">
+          <table class="dt">
+            <tr><th>Property</th><th>Ideal</th><th>Butterworth (n=2)</th><th>Gaussian</th></tr>
+            <tr><td>Cutoff shape</td><td>Hard step at D₀</td><td>Gradual rolloff</td><td>Smooth bell curve</td></tr>
+            <tr><td>Ringing artifacts</td><td>Severe ringing</td><td>Minor ringing (increases with n)</td><td>None ever</td></tr>
+            <tr><td>Sharpness of cutoff</td><td>Perfect</td><td>Tunable (via n)</td><td>Soft</td></tr>
+            <tr><td>Practical use</td><td>Theoretical</td><td>Most widely used</td><td>Smoothest results</td></tr>
+          </table>
+
+          <h3>Effect of Increasing Butterworth Order n</h3>
+          <table class="dt">
+            <tr><th>Order n</th><th>Transition Band</th><th>Ringing</th><th>Behaviour</th></tr>
+            <tr><td>n = 1</td><td>Very gradual (wide)</td><td>None</td><td>Very smooth, like Gaussian</td></tr>
+            <tr><td>n = 2</td><td>Moderate</td><td>Minimal</td><td>Good balance — most common</td></tr>
+            <tr><td>n = 5</td><td>Steep</td><td>Noticeable</td><td>Sharper but artifacts appear</td></tr>
+            <tr><td>n → ∞</td><td>Step (ideal)</td><td>Severe</td><td>Converges to Ideal LPF</td></tr>
+          </table>
+          <div class="ans"><strong>Rule:</strong> Higher n = sharper frequency cutoff BUT more ringing artifacts. There is always a trade-off between sharpness of the frequency cutoff and smoothness in the spatial domain.</div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q35</span><span class="qtitle">How is high-pass filtering achieved in frequency domain? Effect on edges?</span></div>
+        <div class="qbody">
+          <div class="box box-def"><strong>H_HP = 1 − H_LP</strong> — simply subtract the low-pass filter from 1 at every frequency location.</div>
+          <ol class="steps">
+            <li><div>Compute DFT of the image → F(u,v)</div></li>
+            <li><div>Construct H_HP: at every (u,v), H_HP = 1 − H_LP(u,v)</div></li>
+            <li><div>Multiply: G(u,v) = H_HP(u,v) × F(u,v)</div></li>
+            <li><div>IDFT to get edge-enhanced image g(x,y)</div></li>
+          </ol>
+          <ul class="bl">
+            <li>Low frequencies (smooth regions, backgrounds) → blocked → appear dark/gray in output</li>
+            <li>High frequencies (edges, fine details) → passed → appear bright/white</li>
+            <li>Result looks like an edge map of the image</li>
+            <li><strong>Unsharp masking:</strong> enhanced = original + k × high-pass → adds edges back for sharpening</li>
+          </ul>
+          <div class="ans"><strong>Effect on edges:</strong> High-pass filtering reveals and enhances edges by removing the slowly-varying background. Flat regions become gray (DC removed), and edges become bright prominent lines. Used for image sharpening and edge detection.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- SEC 9: COMBINED Q40                                             -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div class="sec c7" id="s9">
+  <div class="sec-hd"><span class="sec-num">SEC 09</span><span class="sec-title">Combined Technique: Gamma Correction + Median Filter (Q40)</span></div>
+  <div class="sec-body">
+
+    <div class="concept-band">
+      <div class="cb-label">📚 Concept</div>
+      <div class="cb-title">Chaining Transformations — Step by Step</div>
+      <div class="cb-text">Real image processing pipelines chain multiple operations: first a point transformation (like gamma correction to fix brightness), then a spatial filter (like median to reduce noise). The output of one step is the input to the next. Order matters — <strong>transform first, then filter</strong> the transformed image.</div>
+    </div>
+
+    <div class="concept-body">
+      <div class="box box-tip">
+        <strong>Pipeline for Q40:</strong><br>
+        Original 5×5 patch → extract centre 3×3 → apply gamma (γ=0.5) to each pixel → apply 3×3 median filter → final output
+      </div>
+    </div>
+
+    <div class="num-band"><span class="num-band-label">🔢 Numerical</span></div>
+    <div class="num-body">
+      <div class="qcard">
+        <div class="qhd"><span class="qbadge">Q40</span><span class="qtitle">Apply γ=0.5 gamma correction, then 3×3 median filter on centre 3×3 of Q20 patch</span></div>
+        <div class="qbody">
+
+          <h3>Step 1 — Extract Centre 3×3 from Q20</h3>
+          <div class="mx-wrap"><table class="mx">
+            <tr><td>115</td><td>125</td><td>135</td></tr>
+            <tr><td>120</td><td class="hi">130</td><td>140</td></tr>
+            <tr><td>125</td><td>135</td><td>145</td></tr>
+          </table></div>
+
+          <h3>Step 2 — Apply Gamma Correction (γ=0.5) to Every Pixel</h3>
+          <div class="formula">Formula: s = 255 × (r / 255)^0.5 = 255 × √(r/255)</div>
+          <table class="dt">
+            <tr><th>r</th><th>r/255</th><th>√(r/255)</th><th>s = ×255</th><th>Rounded s</th></tr>
+            <tr><td class="n">115</td><td class="n">0.4510</td><td class="n">0.6714</td><td class="n">171.2</td><td class="n hi">171</td></tr>
+            <tr><td class="n">125</td><td class="n">0.4902</td><td class="n">0.7001</td><td class="n">178.5</td><td class="n hi">179</td></tr>
+            <tr><td class="n">135</td><td class="n">0.5294</td><td class="n">0.7276</td><td class="n">185.5</td><td class="n hi">186</td></tr>
+            <tr><td class="n">120</td><td class="n">0.4706</td><td class="n">0.6860</td><td class="n">175.0</td><td class="n hi">175</td></tr>
+            <tr><td class="n">130</td><td class="n">0.5098</td><td class="n">0.7140</td><td class="n">182.1</td><td class="n hi">182</td></tr>
+            <tr><td class="n">140</td><td class="n">0.5490</td><td class="n">0.7410</td><td class="n">188.9</td><td class="n hi">189</td></tr>
+            <tr><td class="n">125</td><td class="n">0.4902</td><td class="n">0.7001</td><td class="n">178.5</td><td class="n hi">179</td></tr>
+            <tr><td class="n">135</td><td class="n">0.5294</td><td class="n">0.7276</td><td class="n">185.5</td><td class="n hi">186</td></tr>
+            <tr><td class="n">145</td><td class="n">0.5686</td><td class="n">0.7541</td><td class="n">192.3</td><td class="n hi">192</td></tr>
+          </table>
+
+          <h3>Step 3 — Gamma-Corrected 3×3 Patch</h3>
+          <div class="mx-wrap"><table class="mx">
+            <tr><td class="path">171</td><td class="path">179</td><td class="path">186</td></tr>
+            <tr><td class="path">175</td><td class="hi">182</td><td class="path">189</td></tr>
+            <tr><td class="path">179</td><td class="path">186</td><td class="path">192</td></tr>
+          </table></div>
+          <p style="font-size:.78rem;color:var(--muted)">All values shifted from 115–145 range up to 171–192 range (image got brighter, as expected for γ=0.5)</p>
+
+          <h3>Step 4 — Apply 3×3 Median Filter</h3>
+          <ol class="steps">
+            <li><div>All 9 values: 171, 179, 186, 175, 182, 189, 179, 186, 192</div></li>
+            <li><div>Sort ascending:
+              <div class="formula">171, 175, 179, 179, <span class="hl">182</span>, 186, 186, 189, 192</div>
+            </div></li>
+            <li><div>Median = 5th value = <strong>182</strong></div></li>
+          </ol>
+
+          <table class="dt">
+            <tr><th>Stage</th><th>Centre Pixel Value</th><th>What Changed</th></tr>
+            <tr><td>Original</td><td class="n">130</td><td>Starting value</td></tr>
+            <tr><td>After γ=0.5</td><td class="n">182</td><td>+52 (brightened significantly — γ&lt;1 boosts mid-tones)</td></tr>
+            <tr><td>After Median</td><td class="n hi">182</td><td>No change (patch has no noise spikes to remove)</td></tr>
+          </table>
+          <div class="ans">
+            <strong>Final Answer = 182</strong><br><br>
+            Gamma correction (γ=0.5) increased the centre pixel from 130 → 182 by expanding the dark/mid-range values upward. The subsequent median filter kept it at 182 since the gamma-corrected patch was smooth with no outliers. In a noisy image, the median filter would additionally clean up any noise spikes introduced by or amplified by the gamma step.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>DIP Complete Study Guide · Unit I &amp; II · Concepts + All Numericals Solved</footer>
+</body>
+</html>
